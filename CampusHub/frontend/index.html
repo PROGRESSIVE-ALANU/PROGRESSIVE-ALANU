@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CampusHub Resources</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>CampusHub Resources</h1>
+
+    <!-- Add new resource form -->
+    <div class="form-container">
+        <h2>Add New Resource</h2>
+        <form id="resource-form">
+            <input type="text" placeholder="Title" id="title" required>
+            <input type="text" placeholder="Category" id="category" required>
+            <input type="text" placeholder="Description" id="description" required>
+            <input type="url" placeholder="Link" id="link" required>
+            <input type="text" placeholder="Tags (comma separated)" id="tags">
+            <button type="submit">Add Resource</button>
+        </form>
+    </div>
+
+    <!-- Category filter -->
+    <div class="filter-container">
+        <input type="text" id="filter-input" placeholder="Filter by category or keyword">
+    </div>
+   <h2>🏆 Top Resource</h2>
+<div id="top-resource"></div>
+ 
+<h2>🔥 Trending Resources</h2>
+<div id="trending-list"></div>
+
+    <!-- Resource list -->
+    <div id="resource-list"></div>
+
+    <!-- Chart -->
+    <canvas id="resource-chart" width="400" height="200"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const resourceList = document.getElementById("resource-list");
+
+        // Fetch resources
+        const trendingList = document.getElementById("trending-list");
+
+async function fetchResources() {
+    const res = await fetch("http://localhost:3000/api/resources");
+    let data = await res.json();
+    data = sortResources(data);
+
+    // Display all resources
+    displayResources(data);
+    updateChart(data);
+
+    // Update trending
+    displayTrending(data);
+}
+function displayTrending(resources) {
+    trendingList.innerHTML = "";
+
+    // Top 3 by votes
+    const topResources = [...resources].sort((a,b) => b.votes - a.votes).slice(0,3);
+
+    topResources.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "trending-card";
+        div.innerHTML = `
+            <b>${item.title}</b> (${item.votes} votes)<br>
+            ${item.category} | ${item.tags.join(", ")}<br>
+            <a href="${item.link}" target="_blank">Visit Link</a>
+        `;
+        trendingList.appendChild(div);
+    });
+}
+
+
+        // Display resources
+        function displayResources(resources) {
+    resourceList.innerHTML = "";
+    resources.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "resource-card";
+
+        // Create tag buttons
+        const tagButtons = item.tags.map(tag => 
+            `<button class="tag-btn" onclick="filterByTag('${tag}')">${tag}</button>`).join(" ");
+
+        div.innerHTML = `
+            <b>${item.title}</b>
+            <p>${item.category}: ${item.description}</p>
+            <p>${tagButtons}</p>
+            <a href="${item.link}" target="_blank">Visit Link</a>
+            <p>Votes: ${item.votes} <button onclick="vote('${item._id}')">Upvote</button></p>
+            <p><button onclick="toggleFavorite('${item._id}')">
+                ${isFavorite(item._id) ? "★ Favorite" : "☆ Favorite"}
+            </button></p>
+        `;
+        resourceList.appendChild(div);
+    });
+}
+
+        // Add new resource
+        document.getElementById("resource-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const newResource = {
+    title: document.getElementById("title").value,
+    category: document.getElementById("category").value,
+    description: document.getElementById("description").value,
+    link: document.getElementById("link").value,
+    tags: document.getElementById("tags").value.split(",").map(t => t.trim())
+};
+            await fetch("http://localhost:3000/api/resources", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newResource)
+            });
+            fetchResources(); // refresh list
+            e.target.reset();
+        });
+
+        // Vote function
+        async function vote(id) {
+            await fetch(`http://localhost:3000/api/resources/${id}/vote`, { method: "PUT" });
+            fetchResources();
+        }
+
+        // Filter resources
+        document.getElementById("filter-input").addEventListener("input", async (e) => {
+            const keyword = e.target.value.toLowerCase();
+            const res = await fetch("http://localhost:3000/api/resources");
+            let data = await res.json();
+            data = data.filter(r => r.title.toLowerCase().includes(keyword) || r.category.toLowerCase().includes(keyword));
+            displayResources(data);
+            updateChart(data);
+        });
+
+        // Chart
+        const ctx = document.getElementById("resource-chart").getContext("2d");
+        let resourceChart;
+        function updateChart(data) {
+            const categories = [...new Set(data.map(d => d.category))];
+            const counts = categories.map(c => data.filter(d => d.category === c).length);
+            if(resourceChart) resourceChart.destroy();
+            resourceChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: categories,
+                    datasets: [{
+                        label: '# of Resources',
+                        data: counts,
+                        backgroundColor: '#0A66C2'
+                    }]
+                },
+                options: {
+                    responsive: true
+                }
+            });
+        }
+function filterByTag(tag) {
+    const resCards = Array.from(resourceList.children);
+    resCards.forEach(card => {
+        card.style.display = card.innerHTML.includes(tag) ? "block" : "none";
+    });
+}
+function toggleFavorite(id) {
+    let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    fetchResources(); // refresh buttons
+}
+
+function isFavorite(id) {
+    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+    return favorites.includes(id);
+}
+document.getElementById("sort-select").addEventListener("change", fetchResources);
+
+function sortResources(resources) {
+    const sortBy = document.getElementById("sort-select").value;
+    if(sortBy === "votes") {
+        return resources.sort((a,b) => b.votes - a.votes);
+    } else if(sortBy === "newest") {
+        return resources.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    } else if(sortBy === "oldest") {
+        return resources.sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+    }
+    return resources;
+}
+
+const topResourceDiv = document.getElementById("top-resource");
+
+function displayTopResource(resources) {
+    if(resources.length === 0) return;
+
+    const top = resources.reduce((prev, curr) => (curr.votes > prev.votes ? curr : prev));
+    topResourceDiv.innerHTML = `
+        <div class="top-card">
+            <h3>${top.title} (${top.votes} votes)</h3>
+            <p>${top.category} | ${top.tags.join(", ")}</p>
+            <p>${top.description}</p>
+            <a href="${top.link}" target="_blank">Visit Link</a>
+        </div>
+    `;
+}
+
+
+// Update fetchResources function
+async function fetchResources() {
+    const res = await fetch("http://localhost:3000/api/resources");
+    let data = await res.json();
+    data = sortResources(data);
+    displayResources(data);
+    updateChart(data);
+}
+
+<select id="sort-select">
+    <option value="votes">Most Votes</option>
+    <option value="newest">Newest</option>
+    <option value="oldest">Oldest</option>
+</select>
+
+        // Initial load
+        fetchResources();
+    </script>
+</body>
+</html>

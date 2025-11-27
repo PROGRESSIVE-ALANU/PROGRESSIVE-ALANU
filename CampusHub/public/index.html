@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>CampusHub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>CampusHub</h1>
+
+    <form id="resourceForm">
+      <input type="text" id="title" placeholder="Title (e.g., Tutoring Session)" required />
+      <input type="text" id="type" placeholder="Type (club, event, tutoring)" />
+      <input type="text" id="location" placeholder="Location (optional)" />
+      <textarea id="description" placeholder="Short description"></textarea>
+      <button type="submit">Add Resource</button>
+    </form>
+
+    <div class="search">
+      <input id="searchInput" placeholder="Search resources..." />
+      <button id="searchBtn">Search</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div id="resources"></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
