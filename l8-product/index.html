@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#16131f" />
+  <meta name="description" content="L8 turns weak concepts into focused eight-minute learning loops." />
+  <title>L8 | Learn the thing you are avoiding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to learning dashboard</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#today" aria-label="L8 home"><span>L</span><b>8</b></a>
+      <nav class="side-nav">
+        <a class="nav-item is-active" href="#today" data-view="today"><span class="nav-icon">⌂</span><span>Today</span></a>
+        <a class="nav-item" href="#practice" data-action="start"><span class="nav-icon">↗</span><span>Practice</span></a>
+        <a class="nav-item" href="#mastery" data-view="mastery"><span class="nav-icon">◫</span><span>Mastery</span></a>
+        <a class="nav-item" href="#library" data-view="library"><span class="nav-icon">◇</span><span>Library</span></a>
+      </nav>
+      <div class="side-footer">
+        <button class="icon-button" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle interface sounds">♪</button>
+        <button class="avatar-button" type="button" aria-label="Open learner profile">AO</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SUNDAY · DECEMBER 21</p>
+          <p class="status-line"><span class="status-dot"></span>Local-first workspace</p>
+        </div>
+        <div class="top-actions">
+          <div class="streak-pill"><span>✦</span><strong id="streakCount">7</strong><small>day streak</small></div>
+          <button class="primary-button compact" type="button" data-action="start">Start today’s loop</button>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="dashboard" id="today" aria-labelledby="todayTitle">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="section-kicker">TODAY’S FOCUS · COMPUTER SYSTEMS</p>
+              <h1 id="todayTitle">Eight minutes.<br><em>One honest gap.</em></h1>
+              <p class="hero-lede">L8 watches correctness, confidence, and review timing. Then it chooses the next concept worth your attention.</p>
+              <div class="hero-actions">
+                <button class="primary-button" type="button" data-action="start">Begin the loop <span>↗</span></button>
+                <button class="text-button" type="button" data-action="why">Why this concept?</button>
+              </div>
+              <div class="loop-meta" aria-label="Today’s loop details">
+                <div><strong>08:00</strong><span>estimated</span></div>
+                <div><strong>4</strong><span>moves</span></div>
+                <div><strong>71%</strong><span>current mastery</span></div>
+              </div>
+            </div>
+
+            <div class="companion-card" aria-labelledby="orbitHeading">
+              <div class="companion-topline"><span id="orbitState">ORBIT · READY</span><span class="live-badge">LIVE</span></div>
+              <canvas id="orbitCanvas" width="560" height="430" role="img" aria-label="Orbit, an animated learning companion waiting to begin"></canvas>
+              <div class="orbit-message" aria-live="polite">
+                <p id="orbitHeading">I found the useful mistake.</p>
+                <span id="orbitCopy">Pointer ownership is due because confidence is high while recall is uneven.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="card queue-card">
+              <div class="card-heading"><div><p class="section-kicker">THE NEXT EIGHT MINUTES</p><h2>Your learning loop</h2></div><span class="card-index">01</span></div>
+              <ol class="loop-list">
+                <li class="is-current"><span class="step-number">01</span><div><strong>Diagnose</strong><p>One confidence-aware question</p></div><time>1 min</time></li>
+                <li><span class="step-number">02</span><div><strong>Repair</strong><p>Explain the broken mental model</p></div><time>2 min</time></li>
+                <li><span class="step-number">03</span><div><strong>Retrieve</strong><p>Recall without the safety rail</p></div><time>2 min</time></li>
+                <li><span class="step-number">04</span><div><strong>Transfer</strong><p>Use the idea in a new context</p></div><time>3 min</time></li>
+              </ol>
+            </article>
+
+            <article class="card mastery-card" id="mastery">
+              <div class="card-heading"><div><p class="section-kicker">MASTERY MAP</p><h2>Computer Systems</h2></div><button class="mini-link" type="button" data-action="masteryInfo">How scoring works</button></div>
+              <div class="mastery-map" id="masteryMap"></div>
+              <div class="mastery-legend"><span><i class="legend-dot strong"></i>Stable</span><span><i class="legend-dot growing"></i>Growing</span><span><i class="legend-dot due"></i>Due</span></div>
+            </article>
+
+            <article class="card insight-card">
+              <div class="card-heading"><div><p class="section-kicker">THIS WEEK</p><h2>Evidence, not vibes</h2></div><span class="card-index">03</span></div>
+              <div class="insight-number"><strong id="weeklyMinutes">42</strong><span>focused minutes</span></div>
+              <div class="spark-bars" aria-label="Seven-day practice history">
+                <i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:32%"></i><i style="--h:82%"></i><i style="--h:54%"></i><i style="--h:92%"></i><i class="today" style="--h:28%"></i>
+              </div>
+              <div class="day-labels"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              <p class="insight-copy">Your strongest learning window is between 8:00 and 10:00 PM. Short loops are winning.</p>
+            </article>
+
+            <article class="card courses-card" id="library">
+              <div class="card-heading"><div><p class="section-kicker">ACTIVE TRACKS</p><h2>Keep the map small</h2></div><span class="card-index">04</span></div>
+              <div class="course-list">
+                <button class="course-row is-selected" type="button" data-course="systems"><span class="course-glyph violet">CS</span><div><strong>Computer Systems</strong><p>12 concepts · 4 due</p></div><span>71%</span></button>
+                <button class="course-row" type="button" data-course="probability"><span class="course-glyph lime">P</span><div><strong>Probability</strong><p>9 concepts · 2 due</p></div><span>84%</span></button>
+                <button class="course-row" type="button" data-course="options"><span class="course-glyph coral">Δ</span><div><strong>Options & Greeks</strong><p>8 concepts · 3 due</p></div><span>64%</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="practice-overlay" id="practice" hidden>
+    <div class="practice-shell" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+      <header class="practice-header">
+        <a class="brand practice-brand" href="#today" aria-label="L8"><span>L</span><b>8</b></a>
+        <div class="progress-wrap"><div class="progress-track"><i id="progressFill"></i></div><span id="progressLabel">1 of 4</span></div>
+        <button class="close-button" id="closePractice" type="button" aria-label="Close practice loop">×</button>
+      </header>
+
+      <div class="practice-layout">
+        <section class="question-panel">
+          <p class="section-kicker" id="questionKind">DIAGNOSE · MEMORY TRACE</p>
+          <h2 id="questionTitle">After <code>free(ptr)</code>, which statement is correct if <code>ptr</code> has not been reassigned?</h2>
+
+          <fieldset class="confidence-field">
+            <legend>Before answering, how sure are you?</legend>
+            <div class="segmented-control">
+              <button type="button" data-confidence="unsure">Unsure</button>
+              <button type="button" data-confidence="leaning" class="is-selected">Leaning</button>
+              <button type="button" data-confidence="certain">Certain</button>
+            </div>
+          </fieldset>
+
+          <div class="answer-list" id="answerList" role="radiogroup" aria-label="Answer choices"></div>
+          <div class="question-actions">
+            <button class="secondary-button" id="hintButton" type="button">Give me one hint</button>
+            <button class="primary-button" id="checkButton" type="button" disabled>Check answer</button>
+          </div>
+          <div class="feedback-panel" id="feedbackPanel" hidden aria-live="polite">
+            <div><span id="feedbackLabel">USEFUL MISS</span><h3 id="feedbackTitle">The address survives. The allocation does not.</h3><p id="feedbackCopy"></p></div>
+            <button class="primary-button" id="nextButton" type="button">Continue <span>↗</span></button>
+          </div>
+        </section>
+
+        <aside class="practice-companion">
+          <div class="companion-stage"><canvas id="practiceOrbit" width="520" height="520" role="img" aria-label="Orbit reacting to the learning activity"></canvas></div>
+          <p id="practiceOrbitText">Take the honest guess. I care about the signal, not the score.</p>
+          <div class="state-readout"><span>BEHAVIOR STATE</span><strong id="practiceState">FOCUS</strong></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
