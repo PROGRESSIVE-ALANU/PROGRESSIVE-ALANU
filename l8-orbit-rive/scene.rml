@@ -1,0 +1,131 @@
+<Rive version="1" kind="fragment">
+  <Artboard defaultStateMachineId="0:7" styleId="0:5" width="560" height="560" name="Orbit Companion" id="0:2">
+    <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+    <Fill name="Background">
+      <SolidColor colorValue="FFF6F1E8" name="Color"/>
+    </Fill>
+
+    <Shape x="280" y="286" opacity="0.18" name="Orbit Aura" id="0:20">
+      <Ellipse width="360" height="360" name="Aura Path"/>
+      <Fill name="Aura Fill"><SolidColor colorValue="FF6C55F7" name="Aura Color"/></Fill>
+    </Shape>
+
+    <Node x="280" y="286" name="Orbit Rig" id="0:30">
+      <Shape x="-59" y="-12" name="Left Pupil" id="0:31">
+        <Ellipse width="26" height="34" name="Left Pupil Path"/>
+        <Fill name="Left Pupil Fill"><SolidColor colorValue="FF17151F" name="Left Pupil Color"/></Fill>
+      </Shape>
+      <Shape x="75" y="-12" name="Right Pupil" id="0:32">
+        <Ellipse width="26" height="34" name="Right Pupil Path"/>
+        <Fill name="Right Pupil Fill"><SolidColor colorValue="FF17151F" name="Right Pupil Color"/></Fill>
+      </Shape>
+      <Shape x="-67" y="-18" name="Left Eye White">
+        <Ellipse width="76" height="88" name="Left Eye Path"/>
+        <Fill name="Left Eye Fill"><SolidColor colorValue="FFFFFFFF" name="Left Eye Color"/></Fill>
+      </Shape>
+      <Shape x="67" y="-18" name="Right Eye White">
+        <Ellipse width="76" height="88" name="Right Eye Path"/>
+        <Fill name="Right Eye Fill"><SolidColor colorValue="FFFFFFFF" name="Right Eye Color"/></Fill>
+      </Shape>
+      <Shape x="-91" y="43" opacity="0.42" name="Left Cheek">
+        <Ellipse width="42" height="20" name="Left Cheek Path"/>
+        <Fill name="Left Cheek Fill"><SolidColor colorValue="FFFFB6D7" name="Left Cheek Color"/></Fill>
+      </Shape>
+      <Shape x="91" y="43" opacity="0.42" name="Right Cheek">
+        <Ellipse width="42" height="20" name="Right Cheek Path"/>
+        <Fill name="Right Cheek Fill"><SolidColor colorValue="FFFFB6D7" name="Right Cheek Color"/></Fill>
+      </Shape>
+      <Shape x="0" y="58" name="Mouth" id="0:33">
+        <Rectangle width="72" height="22" cornerRadiusTL="11" name="Mouth Path"/>
+        <Fill name="Mouth Fill"><SolidColor colorValue="FF17151F" name="Mouth Color"/></Fill>
+      </Shape>
+      <Shape name="Body">
+        <Ellipse width="260" height="240" name="Body Path"/>
+        <Fill name="Body Fill"><SolidColor colorValue="FF6C55F7" name="Body Color"/></Fill>
+      </Shape>
+      <Shape x="-104" y="-94" rotation="-0.35" name="Left Ear">
+        <Rectangle width="62" height="96" cornerRadiusTL="31" name="Left Ear Path"/>
+        <Fill name="Left Ear Fill"><SolidColor colorValue="FF6C55F7" name="Left Ear Color"/></Fill>
+      </Shape>
+      <Shape x="104" y="-94" rotation="0.35" name="Right Ear">
+        <Rectangle width="62" height="96" cornerRadiusTL="31" name="Right Ear Path"/>
+        <Fill name="Right Ear Fill"><SolidColor colorValue="FF6C55F7" name="Right Ear Color"/></Fill>
+      </Shape>
+    </Node>
+
+    <Shape x="104" y="130" opacity="0" name="Spark One" id="0:40">
+      <Star points="4" innerRadius="0.35" width="42" height="42" name="Spark One Path"/>
+      <Fill name="Spark One Fill"><SolidColor colorValue="FFCEF64A" name="Spark One Color"/></Fill>
+    </Shape>
+    <Shape x="454" y="160" opacity="0" name="Spark Two" id="0:41">
+      <Star points="4" innerRadius="0.35" width="32" height="32" name="Spark Two Path"/>
+      <Fill name="Spark Two Fill"><SolidColor colorValue="FFFF7B55" name="Spark Two Color"/></Fill>
+    </Shape>
+    <Shape x="418" y="418" opacity="0" name="Spark Three" id="0:42">
+      <Star points="4" innerRadius="0.35" width="38" height="38" name="Spark Three Path"/>
+      <Fill name="Spark Three Fill"><SolidColor colorValue="FFCEF64A" name="Spark Three Color"/></Fill>
+    </Shape>
+
+    <StateMachine name="Orbit Controller" id="0:7">
+      <StateMachineNumber value="0" name="mood" id="0:90"/>
+      <StateMachineLayer name="Behavior" id="0:8">
+        <AnyState x="60" y="-120">
+          <StateTransition stateToId="0:102" duration="180"><TransitionNumberCondition inputId="0:90" opValue="equal" value="1"/></StateTransition>
+          <StateTransition stateToId="0:103" duration="120"><TransitionNumberCondition inputId="0:90" opValue="equal" value="2"/></StateTransition>
+          <StateTransition stateToId="0:104" duration="180"><TransitionNumberCondition inputId="0:90" opValue="equal" value="3"/></StateTransition>
+        </AnyState>
+        <ExitState x="690" y="-120"/>
+        <EntryState x="60" y="80"><StateTransition stateToId="0:101" duration="0"/></EntryState>
+        <AnimationState x="230" y="80" animationId="0:201" id="0:101"/>
+        <AnimationState x="430" y="-20" animationId="0:202" id="0:102">
+          <StateTransition stateToId="0:101" duration="180"><TransitionNumberCondition inputId="0:90" opValue="equal" value="0"/></StateTransition>
+        </AnimationState>
+        <AnimationState x="430" y="120" animationId="0:203" id="0:103">
+          <StateTransition stateToId="0:101" duration="180"><TransitionNumberCondition inputId="0:90" opValue="equal" value="0"/></StateTransition>
+        </AnimationState>
+        <AnimationState x="430" y="260" animationId="0:204" id="0:104">
+          <StateTransition stateToId="0:101" duration="180"><TransitionNumberCondition inputId="0:90" opValue="equal" value="0"/></StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+    </StateMachine>
+
+    <LinearAnimation fps="60" duration="120" loopValue="loop" name="Idle Float" id="0:201">
+      <KeyedObject objectId="0:30">
+        <KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="linear" value="286"/><KeyFrameDouble frame="60" interpolationType="linear" value="270"/><KeyFrameDouble frame="120" interpolationType="linear" value="286"/></KeyedProperty>
+        <KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" interpolationType="linear" value="-0.025"/><KeyFrameDouble frame="60" interpolationType="linear" value="0.025"/><KeyFrameDouble frame="120" interpolationType="linear" value="-0.025"/></KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:20">
+        <KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" interpolationType="linear" value="0.94"/><KeyFrameDouble frame="60" interpolationType="linear" value="1.04"/><KeyFrameDouble frame="120" interpolationType="linear" value="0.94"/></KeyedProperty>
+        <KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" interpolationType="linear" value="0.94"/><KeyFrameDouble frame="60" interpolationType="linear" value="1.04"/><KeyFrameDouble frame="120" interpolationType="linear" value="0.94"/></KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+
+    <LinearAnimation fps="60" duration="90" loopValue="loop" name="Focus Scan" id="0:202">
+      <KeyedObject objectId="0:31"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="linear" value="-68"/><KeyFrameDouble frame="45" interpolationType="linear" value="-50"/><KeyFrameDouble frame="90" interpolationType="linear" value="-68"/></KeyedProperty></KeyedObject>
+      <KeyedObject objectId="0:32"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" interpolationType="linear" value="66"/><KeyFrameDouble frame="45" interpolationType="linear" value="84"/><KeyFrameDouble frame="90" interpolationType="linear" value="66"/></KeyedProperty></KeyedObject>
+      <KeyedObject objectId="0:30">
+        <KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" interpolationType="linear" value="1"/><KeyFrameDouble frame="45" interpolationType="linear" value="0.97"/><KeyFrameDouble frame="90" interpolationType="linear" value="1"/></KeyedProperty>
+        <KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" interpolationType="linear" value="1"/><KeyFrameDouble frame="45" interpolationType="linear" value="1.03"/><KeyFrameDouble frame="90" interpolationType="linear" value="1"/></KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+
+    <LinearAnimation fps="60" duration="72" loopValue="oneShot" name="Celebrate Burst" id="0:203">
+      <KeyedObject objectId="0:30">
+        <KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="linear" value="286"/><KeyFrameDouble frame="22" interpolationType="linear" value="214"/><KeyFrameDouble frame="48" interpolationType="linear" value="300"/><KeyFrameDouble frame="72" interpolationType="linear" value="286"/></KeyedProperty>
+        <KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" interpolationType="linear" value="0"/><KeyFrameDouble frame="22" interpolationType="linear" value="0.16"/><KeyFrameDouble frame="48" interpolationType="linear" value="-0.10"/><KeyFrameDouble frame="72" interpolationType="linear" value="0"/></KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:40"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" interpolationType="linear" value="0"/><KeyFrameDouble frame="15" interpolationType="linear" value="1"/><KeyFrameDouble frame="65" interpolationType="linear" value="0"/></KeyedProperty></KeyedObject>
+      <KeyedObject objectId="0:41"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" interpolationType="linear" value="0"/><KeyFrameDouble frame="20" interpolationType="linear" value="1"/><KeyFrameDouble frame="70" interpolationType="linear" value="0"/></KeyedProperty></KeyedObject>
+      <KeyedObject objectId="0:42"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" interpolationType="linear" value="0"/><KeyFrameDouble frame="12" interpolationType="linear" value="1"/><KeyFrameDouble frame="62" interpolationType="linear" value="0"/></KeyedProperty></KeyedObject>
+    </LinearAnimation>
+
+    <LinearAnimation fps="60" duration="84" loopValue="loop" name="Recover Reset" id="0:204">
+      <KeyedObject objectId="0:30">
+        <KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" interpolationType="linear" value="286"/><KeyFrameDouble frame="28" interpolationType="linear" value="300"/><KeyFrameDouble frame="56" interpolationType="linear" value="286"/><KeyFrameDouble frame="84" interpolationType="linear" value="292"/></KeyedProperty>
+        <KeyedProperty propertyKey="15"><KeyFrameDouble frame="0" interpolationType="linear" value="0"/><KeyFrameDouble frame="28" interpolationType="linear" value="-0.06"/><KeyFrameDouble frame="56" interpolationType="linear" value="0.06"/><KeyFrameDouble frame="84" interpolationType="linear" value="0"/></KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:33"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" interpolationType="linear" value="1"/><KeyFrameDouble frame="42" interpolationType="linear" value="0.55"/><KeyFrameDouble frame="84" interpolationType="linear" value="1"/></KeyedProperty></KeyedObject>
+    </LinearAnimation>
+  </Artboard>
+</Rive>
