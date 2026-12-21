@@ -165,7 +165,6 @@ class Orbit {
 }
 
 const homeOrbit = new Orbit(document.querySelector("#orbitCanvas"), { state: "idle" });
-let practiceOrbit = null;
 
 function buildMastery() {
   const map = document.querySelector("#masteryMap");
@@ -247,17 +246,16 @@ function completeLoop() {
 }
 
 function setPracticeState(state) {
-  if (practiceOrbit) practiceOrbit.setState(state);
+  const visual = document.querySelector("#practiceOrbit");
+  visual.className = `orbit-dom state-${state}`;
+  visual.setAttribute("aria-label", `Orbit companion in ${state} state`);
   document.querySelector("#practiceState").textContent = state.toUpperCase();
 }
 
 function openPractice() {
   questionIndex = 0; confidence = "leaning";
   document.querySelector("#practice").hidden = false; document.body.style.overflow = "hidden";
-  if (!practiceOrbit) practiceOrbit = new Orbit(document.querySelector("#practiceOrbit"), { state: "focus" });
-  else practiceOrbit.resize();
   renderQuestion();
-  requestAnimationFrame(() => practiceOrbit.resize());
   setTimeout(() => document.querySelector("#closePractice").focus(), 30);
 }
 
