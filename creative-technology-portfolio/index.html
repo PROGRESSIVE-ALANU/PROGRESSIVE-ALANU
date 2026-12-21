@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <meta
+      name="description"
+      content="Alanuloluwa Ogunleye's creative technology portfolio: playful learning systems, real-time 2D animation, and interactive prototypes."
+    />
+    <meta property="og:title" content="Alanuloluwa Ogunleye — Creative Technology" />
+    <meta
+      property="og:description"
+      content="L8 Companion Lab: an expressive real-time learning companion driven by quiz state, confidence, and streaks."
+    />
+    <title>Alanuloluwa Ogunleye — Creative Technology</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to project</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Alanuloluwa Ogunleye, creative technology portfolio home">
+        <span>AO</span>
+        <small>Creative Technology</small>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#lab">Companion Lab</a>
+        <a href="#process">Process</a>
+        <a href="#work">More work</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-link" href="mailto:aogunley@nd.edu">Say hello <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Creative technologist in progress</p>
+          <h1 id="hero-title">I build learning systems that know <em>when to encourage you.</em></h1>
+          <p class="hero-deck">
+            I’m Alanuloluwa Ogunleye, a computer science and applied mathematics student at Notre Dame.
+            I turn learning logic into playful, responsive experiences through code, motion, and constant testing.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#lab">Play the prototype <span aria-hidden="true">↓</span></a>
+            <a class="button button-light" href="https://l8-learning.netlify.app" target="_blank" rel="noreferrer">Open L8 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal" aria-hidden="true">
+          <div class="orbit-card orbit-card-a">
+            <span>RESPONSE</span>
+            <strong>Correct</strong>
+            <i></i>
+          </div>
+          <div class="orbit-card orbit-card-b">
+            <span>COMPANION STATE</span>
+            <strong>Celebrate</strong>
+            <i></i>
+          </div>
+          <div class="hero-orbit">
+            <div class="hero-eye"><i></i></div>
+            <span class="hero-spark spark-one"></span>
+            <span class="hero-spark spark-two"></span>
+            <span class="hero-spark spark-three"></span>
+          </div>
+          <p>QUIZ EVENT → STATE MACHINE → MOTION</p>
+        </div>
+      </section>
+
+      <section class="manifesto" aria-label="Design principle">
+        <p>THE PRINCIPLE</p>
+        <h2>Feedback should do more than mark an answer. <em>It should change how the next attempt feels.</em></h2>
+      </section>
+
+      <section class="lab" id="lab" aria-labelledby="lab-title">
+        <div class="section-heading reveal">
+          <p class="section-number">01 / FLAGSHIP PROTOTYPE</p>
+          <h2 id="lab-title">L8 Companion Lab</h2>
+          <p>
+            Orbit is a real-time 2D learning companion for L8. It reacts to correctness, confidence, and streak state without
+            stealing focus from the question. Try the loop and watch the behavior system change.
+          </p>
+        </div>
+
+        <div class="prototype-shell reveal">
+          <div class="prototype-topbar">
+            <div class="prototype-brand"><b>L8</b><span>COMPANION LAB / BUILD 01</span></div>
+            <div class="prototype-progress" aria-label="Question progress"><i></i><i></i><i></i></div>
+            <div class="prototype-status"><span class="live-dot"></span> LIVE CANVAS</div>
+          </div>
+
+          <div class="prototype-grid">
+            <section class="quiz-panel" aria-labelledby="question-title">
+              <div class="quiz-meta">
+                <span id="question-counter">PROMPT 1 OF 3</span>
+                <span>8-MINUTE LOOP</span>
+              </div>
+              <p class="quiz-label" id="question-kind">MEMORY TRACE</p>
+              <h3 id="question-title">After free(ptr), which statement is correct if ptr has not been reassigned?</h3>
+              <div class="answers" id="answer-grid" role="radiogroup" aria-label="Answer choices"></div>
+              <div class="confidence-row">
+                <span>How sure are you?</span>
+                <div class="confidence-controls" role="group" aria-label="Answer confidence">
+                  <button type="button" data-confidence="guessing">Guessing</button>
+                  <button type="button" data-confidence="somewhat" class="active">Somewhat</button>
+                  <button type="button" data-confidence="certain">Certain</button>
+                </div>
+              </div>
+              <button class="check-button" id="check-answer" type="button" disabled>Check answer</button>
+              <div class="feedback" id="feedback" aria-live="polite"></div>
+            </section>
+
+            <section class="companion-panel" aria-labelledby="companion-title">
+              <div class="companion-heading">
+                <div>
+                  <p>REAL-TIME COMPANION</p>
+                  <h3 id="companion-title">Meet Orbit.</h3>
+                </div>
+                <div class="state-readout"><span>STATE</span><strong id="state-label">FOCUS</strong></div>
+              </div>
+              <div class="canvas-wrap">
+                <canvas
+                  id="orbit-canvas"
+                  width="720"
+                  height="620"
+                  role="img"
+                  aria-label="Animated purple learning companion named Orbit, currently focused on the question"
+                ></canvas>
+                <div class="speech-bubble" id="speech-bubble" aria-live="polite">Take your time. I’m thinking with you.</div>
+              </div>
+              <div class="signal-strip" aria-label="Signals driving the companion">
+                <div><span>ANSWER</span><strong id="signal-answer">WAITING</strong></div>
+                <div><span>CONFIDENCE</span><strong id="signal-confidence">SOMEWHAT</strong></div>
+                <div><span>STREAK</span><strong id="signal-streak">0</strong></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="prototype-notes reveal">
+          <article><span>01</span><h3>Event driven</h3><p>Quiz events enter one behavior controller. Motion never guesses what the product is doing.</p></article>
+          <article><span>02</span><h3>Emotion with restraint</h3><p>Correct answers get delight. Wrong answers get a calm reset, not punishment.</p></article>
+          <article><span>03</span><h3>Accessible motion</h3><p>The same state is communicated through text and color, with reduced motion respected automatically.</p></article>
+        </div>
+      </section>
+
+      <section class="process" id="process" aria-labelledby="process-title">
+        <div class="section-heading section-heading-light reveal">
+          <p class="section-number">02 / BEHAVIOR SYSTEM</p>
+          <h2 id="process-title">Four states. One emotional arc.</h2>
+          <p>
+            The animation is not a collection of disconnected effects. It is a small state machine designed around the emotional
+            rhythm of answering a question.
+          </p>
+        </div>
+
+        <div class="state-cards reveal">
+          <article data-preview-state="idle"><span>01</span><div class="state-mini idle-mini"><i></i></div><h3>Idle</h3><p>Soft breathing and occasional blinks signal presence without demanding attention.</p></article>
+          <article data-preview-state="focus"><span>02</span><div class="state-mini focus-mini"><i></i></div><h3>Focus</h3><p>The pupil tracks answer choices while the body leans toward the current task.</p></article>
+          <article data-preview-state="celebrate"><span>03</span><div class="state-mini celebrate-mini"><i></i></div><h3>Celebrate</h3><p>Spring lift, squash and particles reward effort in under one second.</p></article>
+          <article data-preview-state="recover"><span>04</span><div class="state-mini recover-mini"><i></i></div><h3>Recover</h3><p>A gentle reset turns a miss into a clear invitation to try again.</p></article>
+        </div>
+
+        <div class="system-diagram reveal" aria-label="Companion behavior pipeline">
+          <div><span>01</span><strong>Quiz event</strong><small>answer · confidence · streak</small></div>
+          <i aria-hidden="true">→</i>
+          <div><span>02</span><strong>State machine</strong><small>idle · focus · celebrate · recover</small></div>
+          <i aria-hidden="true">→</i>
+          <div><span>03</span><strong>Motion system</strong><small>spring · gaze · particles · copy</small></div>
+          <i aria-hidden="true">→</i>
+          <div><span>04</span><strong>Learner signal</strong><small>progress without shame</small></div>
+        </div>
+      </section>
+
+      <section class="build" aria-labelledby="build-title">
+        <div class="build-copy reveal">
+          <p class="section-number">03 / UNDER THE HOOD</p>
+          <h2 id="build-title">Built with browser primitives.</h2>
+          <p>
+            Orbit is drawn entirely in the Canvas 2D API. A requestAnimationFrame loop updates spring position, squash, gaze,
+            blink timing, and a deterministic particle system. DOM controls remain semantic and keyboard accessible.
+          </p>
+          <a href="https://github.com/PROGRESSIVE-ALANU" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="code-card reveal" aria-label="Animation implementation excerpt">
+          <div class="code-card-bar"><span>orbit-controller.js</span><span>60 FPS TARGET</span></div>
+          <pre><code><span class="code-muted">// one product event, one explicit state</span>
+function transition(next, payload = {}) {
+  orbit.state = next;
+  orbit.targetScale = next === "celebrate" ? 1.18 : 1;
+  orbit.targetY = next === "celebrate" ? -42 : 0;
+
+  if (next === "recover") {
+    orbit.gazeX = 0;
+    speak("A miss is data. Let’s use it.");
+  }
+}
+
+<span class="code-muted">// spring motion keeps reactions expressive</span>
+velocity += (target - value) * stiffness;
+velocity *= damping;
+value += velocity;</code></pre>
+          <div class="tech-list"><span>CANVAS 2D</span><span>JAVASCRIPT</span><span>STATE MACHINE</span><span>SPRING PHYSICS</span></div>
+        </div>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="section-heading reveal">
+          <p class="section-number">04 / RELATED WORK</p>
+          <h2 id="work-title">Engineering made visible.</h2>
+          <p>Other projects where interaction, explanation, and technical systems meet.</p>
+        </div>
+        <div class="work-grid reveal">
+          <article class="work-card work-card-featured">
+            <div class="work-visual l8-visual" aria-hidden="true"><span>08:00</span><i></i><b>ONE WEAK SPOT</b></div>
+            <div class="work-copy"><p>ADAPTIVE LEARNING PRODUCT</p><h3>L8</h3><p>A local-first learning engine that ranks weak concepts, builds short review loops, and explains why each concept returns.</p><a href="https://l8-learning.netlify.app" target="_blank" rel="noreferrer">Launch product ↗</a></div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual game-visual" aria-hidden="true"><div><span>STATE</span><strong>PLAYING</strong></div><div><span>TESTS</span><strong>8 / 8</strong></div></div>
+            <div class="work-copy"><p>PLAYABLE DEBUGGING LAB</p><h3>Game Glitch Investigator</h3><p>Rebuilt a broken Streamlit game into a consistent play loop with testable state, fair hints, and reliable resets.</p><a href="https://github.com/PROGRESSIVE-ALANU/ai110-module1show-gameglitchinvestigator-starter" target="_blank" rel="noreferrer">Read repository ↗</a></div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual tempo-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="work-copy"><p>INTERACTIVE DATA STORY</p><h3>Tempo Analytics</h3><p>Turned a 2,000-song dataset into nine testable questions and an editorial experience about music, emotion, and economics.</p><a href="https://github.com/PROGRESSIVE-ALANU/Principles-First-Project" target="_blank" rel="noreferrer">See analysis ↗</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-grid reveal">
+          <div>
+            <p class="section-number">05 / ABOUT</p>
+            <h2 id="about-title">I teach, build, and keep asking what makes an idea stick.</h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              My path into creative technology started through teaching. As a Calculus II teaching assistant and a leader in
+              Notre Dame’s quantitative communities, I learned that the same explanation can either unlock an idea or make a
+              learner shut down. The difference is often timing, feedback, and care.
+            </p>
+            <p>
+              I bring a systems mindset from low-latency C++, machine learning research, and interactive web products. I want to
+              use it to make learning feel alive for more people, especially learners who have had to teach themselves.
+            </p>
+            <div class="about-links">
+              <a href="mailto:aogunley@nd.edu">aogunley@nd.edu ↗</a>
+              <a href="https://www.linkedin.com/in/alanuloluwa" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/PROGRESSIVE-ALANU" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>ALANULOLUWA VICTOR OGUNLEYE</p>
+      <strong>MAKE LEARNING FEEL POSSIBLE.</strong>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
