@@ -163,8 +163,32 @@ code { font: .8em var(--mono); padding: 0 .12em; }
 .feedback-panel p { margin: 0; max-width: 640px; color: var(--muted); font-size: 12px; line-height: 1.6; }
 
 .practice-companion { background: var(--violet); color: white; padding: clamp(28px, 4vw, 65px); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.companion-stage { width: min(100%, 530px); aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.11); }
-#practiceOrbit { width: 100%; height: 100%; }
+.companion-stage { width: min(100%, 530px); aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.11); position: relative; overflow: hidden; }
+.orbit-dom { position: absolute; inset: 0; }
+.orbit-aura { position: absolute; width: 74%; height: 74%; border-radius: 50%; background: rgba(255,255,255,.12); left: 13%; top: 13%; }
+.orbit-rig { position: absolute; width: 54%; height: 50%; left: 23%; top: 26%; transform-origin: 50% 55%; }
+.orbit-body { position: absolute; inset: 10% 3% 0; border-radius: 50%; background: #6c55f7; }
+.orbit-ear { position: absolute; width: 22%; height: 35%; top: 0; border-radius: 50%; background: #6c55f7; z-index: 0; }
+.orbit-ear.left { left: 7%; transform: rotate(-22deg); }.orbit-ear.right { right: 7%; transform: rotate(22deg); }
+.orbit-eye { position: absolute; width: 26%; height: 34%; top: 28%; border-radius: 50%; background: var(--white); z-index: 2; }
+.orbit-eye.left { left: 18%; }.orbit-eye.right { right: 18%; }
+.orbit-eye b { position: absolute; width: 34%; height: 42%; left: 39%; top: 31%; border-radius: 50%; background: var(--ink); }
+.orbit-cheek { position: absolute; width: 17%; height: 7%; top: 66%; border-radius: 50%; background: rgba(255,182,215,.58); z-index: 2; }
+.orbit-cheek.left { left: 9%; }.orbit-cheek.right { right: 9%; }
+.orbit-mouth { position: absolute; width: 25%; height: 6%; left: 37.5%; top: 73%; border-radius: 99px; background: var(--ink); z-index: 2; }
+.orbit-spark { position: absolute; width: 7%; aspect-ratio: 1; background: var(--lime); opacity: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.spark-one { left: 12%; top: 17%; }.spark-two { right: 12%; top: 23%; background: var(--coral); }.spark-three { right: 19%; bottom: 15%; }
+.orbit-dom.state-focus .orbit-rig { animation: orbit-focus 1.6s ease-in-out infinite; }
+.orbit-dom.state-focus .orbit-eye b { animation: orbit-scan 1.8s ease-in-out infinite; }
+.orbit-dom.state-celebrate .orbit-rig { animation: orbit-celebrate .9s cubic-bezier(.2,.8,.25,1); }
+.orbit-dom.state-celebrate .orbit-spark { animation: orbit-spark .9s ease-out; }
+.orbit-dom.state-recover .orbit-rig { animation: orbit-recover 1.5s ease-in-out infinite; }
+.orbit-dom.state-recover .orbit-mouth { transform: scaleY(.45); }
+@keyframes orbit-focus { 0%,100% { transform: scale(1); } 50% { transform: scale(.98,1.03); } }
+@keyframes orbit-scan { 0%,100% { transform: translateX(-12%); } 50% { transform: translateX(12%); } }
+@keyframes orbit-celebrate { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-20%) rotate(8deg) scale(1.06); } 65% { transform: translateY(4%) rotate(-5deg); } }
+@keyframes orbit-spark { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 35% { opacity: 1; transform: scale(1.2) rotate(90deg); } }
+@keyframes orbit-recover { 0%,100% { transform: translateY(4%) rotate(0); } 35% { transform: translateY(7%) rotate(-3deg); } 70% { transform: translateY(4%) rotate(3deg); } }
 .practice-companion > p { max-width: 430px; margin: 20px auto; text-align: center; font: 500 clamp(21px, 2.2vw, 34px)/1.15 var(--serif); }
 .state-readout { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font: 500 9px/1 var(--mono); }
 .state-readout span { color: rgba(255,255,255,.6); }.state-readout strong { color: var(--lime); }
