@@ -254,7 +254,10 @@ function setPracticeState(state) {
 function openPractice() {
   questionIndex = 0; confidence = "leaning";
   document.querySelector("#practice").hidden = false; document.body.style.overflow = "hidden";
-  renderQuestion(); setTimeout(() => document.querySelector("#closePractice").focus(), 30);
+  practiceOrbit.resize();
+  renderQuestion();
+  requestAnimationFrame(() => practiceOrbit.resize());
+  setTimeout(() => document.querySelector("#closePractice").focus(), 30);
 }
 
 function closePractice() { document.querySelector("#practice").hidden = true; document.body.style.overflow = ""; document.querySelector('[data-action="start"]').focus(); }
