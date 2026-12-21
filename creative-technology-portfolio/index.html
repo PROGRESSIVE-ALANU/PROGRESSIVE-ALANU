@@ -11,7 +11,7 @@
     <meta property="og:title" content="Alanuloluwa Ogunleye — Creative Technology" />
     <meta
       property="og:description"
-      content="L8 Companion Lab: an expressive real-time learning companion driven by quiz state, confidence, and streaks."
+      content="L8 Companion Lab: a verified Rive state machine and live Canvas learning companion driven by quiz state and confidence."
     />
     <title>Alanuloluwa Ogunleye — Creative Technology</title>
     <link rel="stylesheet" href="styles.css" />
@@ -46,7 +46,7 @@
           </p>
           <div class="hero-actions">
             <a class="button button-dark" href="#lab">Play the prototype <span aria-hidden="true">↓</span></a>
-            <a class="button button-light" href="https://l8-learning.netlify.app" target="_blank" rel="noreferrer">Open L8 <span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="https://l8-adaptive-learning.vercel.app" target="_blank" rel="noreferrer">Open L8 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -81,8 +81,7 @@
           <p class="section-number">01 / FLAGSHIP PROTOTYPE</p>
           <h2 id="lab-title">L8 Companion Lab</h2>
           <p>
-            Orbit is a real-time 2D learning companion for L8. It reacts to correctness, confidence, and streak state without
-            stealing focus from the question. Try the loop and watch the behavior system change.
+            Orbit is a real-time 2D learning companion for L8. I authored and verified its four-state controller in Rive,\n            then built the live Canvas behavior system you can test below.
           </p>
         </div>
 
@@ -90,7 +89,7 @@
           <div class="prototype-topbar">
             <div class="prototype-brand"><b>L8</b><span>COMPANION LAB / BUILD 01</span></div>
             <div class="prototype-progress" aria-label="Question progress"><i></i><i></i><i></i></div>
-            <div class="prototype-status"><span class="live-dot"></span> LIVE CANVAS</div>
+            <div class="prototype-status"><span class="live-dot"></span> RIVE + LIVE CANVAS</div>
           </div>
 
           <div class="prototype-grid">
@@ -179,12 +178,11 @@
       <section class="build" aria-labelledby="build-title">
         <div class="build-copy reveal">
           <p class="section-number">03 / UNDER THE HOOD</p>
-          <h2 id="build-title">Built with browser primitives.</h2>
+          <h2 id="build-title">Authored in Rive. Shipped with browser primitives.</h2>
           <p>
-            Orbit is drawn entirely in the Canvas 2D API. A requestAnimationFrame loop updates spring position, squash, gaze,
-            blink timing, and a deterministic particle system. DOM controls remain semantic and keyboard accessible.
+            The source includes an original Rive RML project with four LinearAnimations, four AnimationStates, and a mood-driven\n            controller verified with 0 errors and 0 warnings. The live prototype uses Canvas 2D for direct browser rendering,\n            with semantic controls, keyboard access, and reduced-motion support.
           </p>
-          <a href="https://github.com/PROGRESSIVE-ALANU" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/PROGRESSIVE-ALANU/PROGRESSIVE-ALANU/tree/main/l8-orbit-rive" target="_blank" rel="noreferrer">Inspect the Rive source <span aria-hidden="true">↗</span></a>
         </div>
         <div class="code-card reveal" aria-label="Animation implementation excerpt">
           <div class="code-card-bar"><span>orbit-controller.js</span><span>60 FPS TARGET</span></div>
@@ -204,7 +202,7 @@ function transition(next, payload = {}) {
 velocity += (target - value) * stiffness;
 velocity *= damping;
 value += velocity;</code></pre>
-          <div class="tech-list"><span>CANVAS 2D</span><span>JAVASCRIPT</span><span>STATE MACHINE</span><span>SPRING PHYSICS</span></div>
+          <div class="tech-list"><span>RIVE RML</span><span>CANVAS 2D</span><span>JAVASCRIPT</span><span>STATE MACHINE</span></div>
         </div>
       </section>
 
@@ -217,7 +215,7 @@ value += velocity;</code></pre>
         <div class="work-grid reveal">
           <article class="work-card work-card-featured">
             <div class="work-visual l8-visual" aria-hidden="true"><span>08:00</span><i></i><b>ONE WEAK SPOT</b></div>
-            <div class="work-copy"><p>ADAPTIVE LEARNING PRODUCT</p><h3>L8</h3><p>A local-first learning engine that ranks weak concepts, builds short review loops, and explains why each concept returns.</p><a href="https://l8-learning.netlify.app" target="_blank" rel="noreferrer">Launch product ↗</a></div>
+            <div class="work-copy"><p>ADAPTIVE LEARNING PRODUCT</p><h3>L8</h3><p>A local-first learning engine that ranks weak concepts, builds short review loops, and explains why each concept returns.</p><a href="https://l8-adaptive-learning.vercel.app" target="_blank" rel="noreferrer">Launch product ↗</a></div>
           </article>
           <article class="work-card">
             <div class="work-visual game-visual" aria-hidden="true"><div><span>STATE</span><strong>PLAYING</strong></div><div><span>TESTS</span><strong>8 / 8</strong></div></div>
